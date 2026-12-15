@@ -1,0 +1,12 @@
+{
+  "identifier": "launcher",
+  "description": "Only the bundled launcher may drag the window, read its fullscreen state and show the history context menu.",
+  "webviews": [
+    "launcher"
+  ],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-is-fullscreen",
+    "core:menu:default"
+  ]
+}

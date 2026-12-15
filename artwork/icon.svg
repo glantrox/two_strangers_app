@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="night" x1="0" y1="0" x2=".3" y2="1">
+<stop stop-color="#091942"/><stop offset=".72" stop-color="#264696"/><stop offset="1" stop-color="#8073bc"/></linearGradient></defs>
+<rect x="90" y="90" width="844" height="844" rx="196" fill="url(#night)"/>
+<g transform="translate(182 254) scale(6)">  <defs>
+    <linearGradient id="a" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b4d5ff" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="b" x1=".1" x2=".9" y2="1">
+      <stop stop-color="#b8aaff"/><stop offset="1" stop-color="#fbc4d7"/>
+    </linearGradient>
+  </defs>
+  <path d="M74 23c19 0 33 12 33 29 0 8-3 14-9 20l3 10q.5 2-2 1L86 79c-4 1-8 2-12 2-18 0-33-13-33-29s15-29 33-29Z" fill="url(#b)" stroke="#ffeafa" stroke-width="1.6"/>
+  <path d="M39 3C19 3 3 17 3 35c0 8 4 16 10 22L9 68q-.5 2 2 1l15-5c4 2 9 2 13 2 20 0 36-14 36-31S59 3 39 3Z" fill="url(#a)" stroke="white" stroke-width="1.8"/>
+  <g fill="#172d67">
+    <circle cx="32" cy="35" r="3.7"/><circle cx="47" cy="35" r="3.7"/>
+    <circle cx="72" cy="53" r="3.4"/><circle cx="86" cy="53" r="3.4"/>
+  </g></g></svg>

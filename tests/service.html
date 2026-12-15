@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<div id="promo">Donation banner</div>
+<button id="startBtn">Start Chatting</button>
+<div id="app"></div>
+<script>
+  const find = selector => document.querySelector(selector)
+  find('#startBtn').onclick = event => {
+    if (document.visibilityState !== 'visible') throw new Error('Started verification before the view was visible')
+    event.target.remove()
+    find('#app').innerHTML = '<div class="verify-slot"><div class="verify-widget"></div></div>'
+  }
+  function search() {
+    find('#app').innerHTML = `
+      <div class="peer" hidden></div>
+      <div class="messages"></div>
+      <div class="hint"><p class="hint__text">Looking for someone…</p></div>
+      <div class="typing"></div>
+      <form class="composer">
+        <button type="button" class="btn-next" disabled>Skip</button>
+        <input class="composer__input" disabled maxlength="1000">
+        <button type="submit" class="composer__send" disabled>Send</button>
+      </form>`
+    const input = find('input')
+    const next = find('.btn-next')
+    let draft = ''
+    input.oninput = () => { draft = input.value }
+    find('form').onsubmit = event => {
+      event.preventDefault()
+      if (!input.disabled && draft.trim()) bubble(draft.trim(), 'me')
+      input.value = draft = ''
+    }
+    next.onclick = () => {
+      if (!input.disabled && !next.classList.contains('btn-next--confirm')) {
+        next.classList.add('btn-next--confirm')
+        setTimeout(() => next.classList.remove('btn-next--confirm'), 3000)
+      } else search()
+    }
+  }
+  function match(country = '🇯🇵 Japan') {
+    find('.hint').remove()
+    find('.peer').hidden = false
+    find('.peer').textContent = 'Connected to a stranger in ' + country + '! Say hi!'
+    document.querySelectorAll('[disabled]').forEach(node => node.disabled = false)
+  }
+  function bubble(text, from='them') {
+    const node = document.createElement('div')
+    node.className = 'msg msg--' + from
+    node.textContent = text
+    find('.messages').append(node)
+  }
+  function end() {
+    find('.peer').hidden = true
+    find('.peer').textContent = 'Connected to a stranger in 🏳️ Unknown! Say hi!'
+    find('input').disabled = true
+    find('.composer__send').disabled = true
+    bubble('Stranger left the chat.', 'end')
+    find('.messages').insertAdjacentHTML('beforeend',
+      '<div class="end-links"><a class="end-discord">X</a><a class="end-discord">Discord</a></div>')
+  }
+  function lost() {
+    search()
+    find('.hint').innerHTML = '<p class="hint__text">Connection lost.</p><button class="hint__btn">Try again</button>'
+    find('.hint__btn').onclick = search
+  }
+</script>

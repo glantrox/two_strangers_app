@@ -1,0 +1,35 @@
+{
+  "name": "two-strangers",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "tauri": "tauri",
+    "test": "node tests/features.mjs && node tests/filter.mjs && node tests/notify.mjs && node tests/social.mjs && node tests/matchmaking.mjs && node tests/adaptive.mjs && node tests/recovery.mjs && node tests/scroll.mjs && node tests/resume.mjs && node tests/chat.mjs && FEATURES=1 node tests/chat.mjs && node tests/statistics.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
+    "lucide-react": "1.90.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "svelte": "^5"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tailwindcss/vite": "^4",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "^1.66.0",
+    "svelte-check": "^4",
+    "tailwindcss": "^4",
+    "typescript": "^5.9",
+    "vite": "8.4.2"
+  }
+}
